@@ -1,0 +1,123 @@
+{
+  "name": "Ray Development (ARM64)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",
+    "args": {
+      "PYTHON_VERSION": "3.11"
+    }
+  },
+  
+  // Configure tool-specific properties
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/home/ray/anaconda3/bin/python",
+        "python.linting.enabled": true,
+        "python.linting.pylintEnabled": false,
+        "python.linting.flake8Enabled": true,
+        "python.formatting.provider": "none",
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": ["python/ray/tests"],
+        "[python]": {
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+          },
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        },
+        "files.watcherExclude": {
+          "**/bazel-*/**": true,
+          "**/build/**": true,
+          "**/.git/objects/**": true,
+          "**/.git/subtree-cache/**": true,
+          "**/node_modules/**": true
+        },
+        "files.exclude": {
+          "**/.git": true,
+          "**/.svn": true,
+          "**/.hg": true,
+          "**/CVS": true,
+          "**/.DS_Store": true,
+          "**/bazel-*": true
+        }
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "BazelBuild.vscode-bazel",
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "eamodio.gitlens",
+        "ms-azuretools.vscode-docker"
+      ]
+    }
+  },
+
+  // Set *default* container specific settings.json values on container create
+  "remoteUser": "ray",
+  
+  // Forward ports for Ray dashboard and other services
+  "forwardPorts": [8265, 8000, 6379],
+  "portsAttributes": {
+    "8265": {
+      "label": "Ray Dashboard",
+      "onAutoForward": "notify"
+    },
+    "8000": {
+      "label": "Ray Serve",
+      "onAutoForward": "silent"
+    },
+    "6379": {
+      "label": "Redis",
+      "onAutoForward": "silent"
+    }
+  },
+
+  // Use 'postCreateCommand' to run commands after the container is created
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  // Mount the workspace with consistent permissions
+  "mounts": [
+    // Cache bazel artifacts for faster builds
+    "source=ray-bazel-cache,target=/home/ray/.cache/bazel,type=volume"
+  ],
+  
+  "workspaceFolder": "/workspaces/ray",
+
+  // Features to add to the dev container
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "installOhMyZsh": true,
+      "upgradePackages": true
+    },
+    "ghcr.io/devcontainers/features/git:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "version": "latest"
+    }
+  },
+
+  // Container environment variables
+  "containerEnv": {
+    "RAY_TMPDIR": "/tmp/ray",
+    "BAZEL_CACHE_DIR": "/home/ray/.cache/bazel",
+    "CC": "clang-12",
+    "CXX": "clang++-12"
+  },
+
+  // Run args for the container
+  "runArgs": [
+    "--name=ray-dev-container",
+    "--cap-add=SYS_PTRACE",
+    "--security-opt=seccomp=unconfined",
+    // Increase shared memory for Ray
+    "--shm-size=4gb",
+    // Limit container to ~3/4 of host resources (EXAMPLE: 8 cores, 24 GB host)
+    "--cpus=8",
+    "--memory=18g"
+  ]
+}
