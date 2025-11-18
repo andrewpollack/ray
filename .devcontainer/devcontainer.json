@@ -2,10 +2,7 @@
   "name": "Ray Development (ARM64)",
   "build": {
     "dockerfile": "Dockerfile",
-    "context": "..",
-    "args": {
-      "PYTHON_VERSION": "3.11"
-    }
+    "context": ".."
   },
   
   // Configure tool-specific properties
@@ -81,8 +78,16 @@
   // Mount the workspace with consistent permissions
   "mounts": [
     // Cache bazel artifacts for faster builds
-    "source=ray-bazel-cache,target=/home/ray/.cache/bazel,type=volume"
+    "source=ray-bazel-cache,target=/home/ray/.cache/bazel,type=volume",
+    // Git config
+    "source=${env:HOME}/.gitconfig,target=/home/ray/.gitconfig,type=bind,consistency=cached",
+    // Use Docker Desktop's SSH agent socket:
+    "source=/run/host-services/ssh-auth.sock,target=/ssh-agent,type=bind"
   ],
+
+  "remoteEnv": {
+    "SSH_AUTH_SOCK": "/ssh-agent"
+  },
   
   "workspaceFolder": "/workspaces/ray",
 
