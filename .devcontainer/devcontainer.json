@@ -72,9 +72,12 @@
   "postCreateCommand": "bash .devcontainer/post-create.sh",
 
   "mounts": [
-    "source=ray-bazel-cache,target=/home/ray/.cache/bazel,type=volume", // Cache bazel artifacts for faster builds
-    "source=${localEnv:HOME}/.gitconfig,target=/home/ray/.gitconfig,type=bind,consistency=cached,readonly", // Git config
-    "source=${localEnv:HOME}/.ssh,target=/home/ray/.ssh,type=bind,consistency=cached,readonly" // mount SSH keys directly
+    // Cache bazel artifacts for faster builds
+    "source=ray-bazel-cache,target=/home/ray/.cache/bazel,type=volume",
+    // Git config
+    "source=${localEnv:HOME}/.gitconfig,target=/home/ray/.gitconfig,type=bind,consistency=cached,readonly",
+    // mount SSH keys directly
+    "source=${localEnv:HOME}/.ssh,target=/home/ray/.ssh,type=bind,consistency=cached,readonly"
   ],
 
   "workspaceFolder": "/workspaces/ray",
@@ -105,7 +108,7 @@
     "--cap-add=SYS_PTRACE",
     "--security-opt=seccomp=unconfined",
     "--shm-size=4gb",
-    "--cpus=8", // Limit container to ~3/4 of host resources (EXAMPLE: 8 cores, 24 GB host)
-    "--memory=18g" // Limit container to ~3/4 of host resources (EXAMPLE: 8 cores, 24 GB host)
+    "--cpus=8", // Limit container to ~3/4 of host resources
+    "--memory=18g" // Limit container to ~3/4 of host resources
   ]
 }
