@@ -4,7 +4,7 @@
     "dockerfile": "Dockerfile",
     "context": ".."
   },
-  
+
   // Configure tool-specific properties
   "customizations": {
     "vscode": {
@@ -54,7 +54,7 @@
 
   // Set *default* container specific settings.json values on container create
   "remoteUser": "ray",
-  
+
   // Forward ports for Ray dashboard and other services
   "forwardPorts": [8265, 8000, 6379],
   "portsAttributes": {
@@ -84,7 +84,7 @@
     // mount SSH keys directly
     "source=${localEnv:HOME}/.ssh,target=/home/ray/.ssh,type=bind,consistency=cached,readonly"
   ],
-  
+
   "workspaceFolder": "/workspaces/ray",
 
   // Features to add to the dev container
