@@ -17,7 +17,8 @@ fi
 
 # Load conda
 if [ -x "$HOME/anaconda3/bin/conda" ]; then
-    eval "$($HOME/anaconda3/bin/conda shell.bash hook)"
+    CONDA_BIN="$HOME/anaconda3/bin/conda"
+    eval "$("$CONDA_BIN" shell.bash hook)"
     conda activate base || echo "⚠️  Failed to activate conda base env"
 fi
 

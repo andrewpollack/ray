@@ -5,7 +5,6 @@
     "context": ".."
   },
 
-  // Configure tool-specific properties
   "customizations": {
     "vscode": {
       "settings": {
@@ -52,10 +51,8 @@
     }
   },
 
-  // Set *default* container specific settings.json values on container create
   "remoteUser": "ray",
 
-  // Forward ports for Ray dashboard and other services
   "forwardPorts": [8265, 8000, 6379],
   "portsAttributes": {
     "8265": {
@@ -72,22 +69,16 @@
     }
   },
 
-  // Use 'postCreateCommand' to run commands after the container is created
   "postCreateCommand": "bash .devcontainer/post-create.sh",
 
-  // Mount the workspace with consistent permissions
   "mounts": [
-    // Cache bazel artifacts for faster builds
-    "source=ray-bazel-cache,target=/home/ray/.cache/bazel,type=volume",
-    // Git config
-    "source=${localEnv:HOME}/.gitconfig,target=/home/ray/.gitconfig,type=bind,consistency=cached,readonly",
-    // mount SSH keys directly
-    "source=${localEnv:HOME}/.ssh,target=/home/ray/.ssh,type=bind,consistency=cached,readonly"
+    "source=ray-bazel-cache,target=/home/ray/.cache/bazel,type=volume", // Cache bazel artifacts for faster builds
+    "source=${localEnv:HOME}/.gitconfig,target=/home/ray/.gitconfig,type=bind,consistency=cached,readonly", // Git config
+    "source=${localEnv:HOME}/.ssh,target=/home/ray/.ssh,type=bind,consistency=cached,readonly" // mount SSH keys directly
   ],
 
   "workspaceFolder": "/workspaces/ray",
 
-  // Features to add to the dev container
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {
       "installZsh": true,
@@ -102,7 +93,6 @@
     }
   },
 
-  // Container environment variables
   "containerEnv": {
     "RAY_TMPDIR": "/tmp/ray",
     "BAZEL_CACHE_DIR": "/home/ray/.cache/bazel",
@@ -110,15 +100,12 @@
     "CXX": "clang++-12"
   },
 
-  // Run args for the container
   "runArgs": [
     "--name=ray-dev-container",
     "--cap-add=SYS_PTRACE",
     "--security-opt=seccomp=unconfined",
-    // Increase shared memory for Ray
     "--shm-size=4gb",
-    // Limit container to ~3/4 of host resources (EXAMPLE: 8 cores, 24 GB host)
-    "--cpus=8",
-    "--memory=18g"
+    "--cpus=8", // Limit container to ~3/4 of host resources (EXAMPLE: 8 cores, 24 GB host)
+    "--memory=18g" // Limit container to ~3/4 of host resources (EXAMPLE: 8 cores, 24 GB host)
   ]
 }
