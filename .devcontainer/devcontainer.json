@@ -72,12 +72,9 @@
   "postCreateCommand": "bash .devcontainer/post-create.sh",
 
   "mounts": [
-    // Cache bazel artifacts for faster builds
-    "source=ray-bazel-cache,target=/home/ray/.cache/bazel,type=volume",
-    // Git config
-    "source=${localEnv:HOME}/.gitconfig,target=/home/ray/.gitconfig,type=bind,consistency=cached,readonly",
-    // mount SSH keys directly
-    "source=${localEnv:HOME}/.ssh,target=/home/ray/.ssh,type=bind,consistency=cached,readonly"
+    "source=ray-bazel-cache,target=/home/ray/.cache/bazel,type=volume",  // Cache bazel artifacts for faster builds
+    "source=${localEnv:HOME}/.gitconfig,target=/home/ray/.gitconfig,type=bind,consistency=cached,readonly",  // Git config
+    "source=${localEnv:HOME}/.ssh,target=/home/ray/.ssh,type=bind,consistency=cached,readonly"  // mount SSH keys directly
   ],
 
   "workspaceFolder": "/workspaces/ray",
