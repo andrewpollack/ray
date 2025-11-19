@@ -80,14 +80,10 @@
     // Cache bazel artifacts for faster builds
     "source=ray-bazel-cache,target=/home/ray/.cache/bazel,type=volume",
     // Git config
-    "source=${env:HOME}/.gitconfig,target=/home/ray/.gitconfig,type=bind,consistency=cached",
-    // Use Docker Desktop's SSH agent socket:
-    "source=/run/host-services/ssh-auth.sock,target=/ssh-agent,type=bind"
+    "source=${localEnv:HOME}/.gitconfig,target=/home/ray/.gitconfig,type=bind,consistency=cached,readonly",
+    // mount SSH keys directly
+    "source=${localEnv:HOME}/.ssh,target=/home/ray/.ssh,type=bind,consistency=cached,readonly"
   ],
-
-  "remoteEnv": {
-    "SSH_AUTH_SOCK": "/ssh-agent"
-  },
   
   "workspaceFolder": "/workspaces/ray",
 

@@ -24,12 +24,12 @@ fi
 # Install Python dependencies if requirements files exist
 if [ -f "python/requirements.txt" ]; then
     echo "📦 Installing Python dependencies..."
-    pip install -q -r python/requirements.txt || echo "⚠️  Some Python dependencies failed to install"
+    pip install -r python/requirements.txt || echo "⚠️  Some Python dependencies failed to install"
 fi
 
 if [ -f "python/requirements/test-requirements.txt" ]; then
     echo "📦 Installing test dependencies..."
-    pip install -q -r python/requirements/test-requirements.txt || echo "⚠️  Some test dependencies failed to install"
+    pip install -r python/requirements/test-requirements.txt || echo "⚠️  Some test dependencies failed to install"
 fi
 
 # Vendor thirdparty packages
